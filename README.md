@@ -1,73 +1,72 @@
-# React + TypeScript + Vite
+---
+# 📄 Генератор резюме (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Це фронтенд частина веб-додатку для створення резюме. Проєкт створений за допомогою **React** та **Vite**, а стилізація виконана з **Tailwind CSS**.
+---
 
-Currently, two official plugins are available:
+## 🚀 Початок роботи
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Для запуску проєкту на вашому локальному комп'ютері, виконайте наступні кроки.
 
-## React Compiler
+### Передумови
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Переконайтеся, що у вас встановлено [Node.js](https://nodejs.org/) (рекомендована версія 18.x або вище) та npm.
 
-## Expanding the ESLint configuration
+### Встановлення
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1.  Клонуйте репозиторій:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+    ```bash
+    git clone https://github.com/guboss3214/Resume_Generator_Front.git
+    ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2.  Встановіть всі необхідні залежності:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+    ```bash
+    npm install
+    ```
+
+---
+
+## ⚙️ Конфігурація
+
+Для коректної роботи фронтенду з бекендом (сервером) необхідно налаштувати змінні оточення.
+
+1.  Створіть файл `.env` у кореневій папці проєкту.
+
+2.  Скопіюйте вміст з `.env.example` (якщо він є) або додайте наступний рядок:
+
+    ```env
+    VITE_API_BASE_URL=your_url_here/
+    ```
+
+### ⭐️ Важливо: `VITE_API_BASE_URL`
+
+Ця змінна вказує вашому фронтенд-додатку, за якою адресою знаходиться сервер (бекенд).
+
+- **Для локальної розробки:** Вкажіть URL, на якому працює ваш локальний сервер (наприклад, `http://localhost:5173`).
+- **Для продакшену:** Вкажіть URL вашого "живого" сервера.
+
+Без правильного значення цієї змінної, додаток не зможе надсилати запити на сервер та отримувати дані.
+
+---
+
+## 🏃 Запуск проєкту
+
+Після встановлення залежностей та налаштування файлу `.env`, запустіть сервер для розробки:
+
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Це запустить додаток у режимі розробки. Відкрийте [http://localhost:5173](https://www.google.com/search?q=http://localhost:5173) (або інший порт, вказаний у терміналі), щоб побачити його у браузері.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🛠 Основні технології
+
+- [**React**](https://reactjs.org/) - Бібліотека для створення інтерфейсів користувача.
+- [**Vite**](https://vitejs.dev/) - Інструмент для швидкої розробки та збірки проєкту.
+- [**Tailwind CSS**](https://tailwindcss.com/) - CSS-фреймворк для стилізації.
+- [**React Router**](https://reactrouter.com/) - Для навігації між сторінками.
+- [**Axios**](https://axios-http.com/) - Для обміну даними.
